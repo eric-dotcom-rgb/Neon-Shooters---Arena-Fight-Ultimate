@@ -6,6 +6,10 @@
 radius = 39.00775
 height = 362.011
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_biyew"]
+radius = 53.0
+height = 384.0
+
 [node name="player" type="CharacterBody2D" unique_id=536980316]
 script = ExtResource("1_3vyb7")
 
@@ -21,3 +25,12 @@ polygon = PackedVector2Array(44, -62, 58, -55, 87, -55, 113, -64, 146, -55, 79, 
 
 [node name="muzzle" type="Marker2D" parent="." unique_id=1491850795]
 position = Vector2(164, 27)
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1425395777]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1404456572]
+position = Vector2(30, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_biyew")
+
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

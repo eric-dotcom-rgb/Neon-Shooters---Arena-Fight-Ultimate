@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dra4uj3a83ve3"]
+
+[ext_resource type="Script" uid="uid://cxvij66wruhv1" path="res://scripts/enemy.gd" id="1_g1fv5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kd4fp"]
+radius = 150.0
+
+[node name="enemy slow" type="CharacterBody2D" unique_id=1110817139 groups=["enemies"]]
+script = ExtResource("1_g1fv5")
+speed = 90.0
+hp = 6
+score_value = 50
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440674722]
+position = Vector2(-1, 3)
+shape = SubResource("CircleShape2D_kd4fp")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=479975543]
+color = Color(0.08970511, 0.902454, 0.24563466, 1)
+polygon = PackedVector2Array(-53, 0, -52, -37, -141, -38, -76, -58, -124, -82, -59, -100, -48, -127, -25, -119, -1, -147, 20, -125, 43, -132, 52, -109, 116, -88, 68, -64, 142, -40, 49, -39, 49, -1, 135, 55, 13, 30, 48, 65, 73, 76, 87, 82, 90, 95, 90, 106, 83, 114, 69, 129, 56, 136, 34, 143, 13, 148, 1, 151, -15, 149, -35, 147, -45, 142, -60, 129, -68, 121, -70, 112, -70, 104, -69, 92, -64, 78, -52, 72, -34, 66, -10, 30, -133, 68)

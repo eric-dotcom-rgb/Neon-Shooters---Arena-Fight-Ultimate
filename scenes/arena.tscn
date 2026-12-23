@@ -2,10 +2,67 @@
 
 [ext_resource type="PackedScene" uid="uid://yks0hoye6ykx" path="res://scenes/player.tscn" id="1_e05a3"]
 [ext_resource type="Script" uid="uid://bdxa25htk7i7k" path="res://scripts/arena.gd" id="1_wl4x5"]
+[ext_resource type="FontFile" uid="uid://byv5lp2hyn3vk" path="res://assets/font/Honk/Honk-Regular-VariableFont_MORF,SHLN.ttf" id="3_olpmc"]
+[ext_resource type="FontFile" uid="uid://5pquycgiikx0" path="res://assets/font/Zen_Dots/ZenDots-Regular.ttf" id="4_xdvfk"]
 
 [sub_resource type="Environment" id="Environment_biyew"]
 background_mode = 3
 glow_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oexds"]
+bg_color = Color(0.38431373, 0.38431373, 0.38431373, 0.92156863)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpxgc"]
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 0.9098039)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_biyew"]
+bg_color = Color(0.8980392, 0.3529412, 0.3137255, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kd4fp"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdvfk"]
+bg_color = Color(0.8666667, 0.72156864, 0.1254902, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ft05"]
+bg_color = Color(0.5134464, 0.423663, 0.058010533, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_color = Color(0, 0, 0, 0.8117647)
+shadow_size = 3
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ag8t"]
+bg_color = Color(0.7454573, 0.6189338, 0.09513288, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_color = Color(0, 0, 0, 0.7411765)
+shadow_size = 3
+shadow_offset = Vector2(3, 3)
 
 [node name="arena" type="Node2D" unique_id=1147781315]
 script = ExtResource("1_wl4x5")
@@ -21,3 +78,99 @@ color = Color(0, 0, 0, 1)
 
 [node name="player" parent="." unique_id=536980316 instance=ExtResource("1_e05a3")]
 position = Vector2(951, 558)
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=667081912]
+
+[node name="hp label" type="Label" parent="ui" unique_id=388694156]
+custom_minimum_size = Vector2(250, 50)
+offset_left = 30.0
+offset_top = 28.0
+offset_right = 280.0
+offset_bottom = 78.0
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_oexds")
+text = "HP : 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="score label" type="Label" parent="ui" unique_id=1238388917]
+custom_minimum_size = Vector2(250, 50)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 24.0
+offset_right = -30.0
+offset_bottom = 74.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_dpxgc")
+text = "SCORE : 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gameover panel" type="Panel" parent="ui" unique_id=1069576452]
+process_mode = 2
+visible = false
+custom_minimum_size = Vector2(800, 400)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_biyew")
+
+[node name="text" type="Label" parent="ui/gameover panel" unique_id=640002389]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -167.0
+offset_right = 242.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_olpmc")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_kd4fp")
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="restart" type="Button" parent="ui/gameover panel" unique_id=667521874]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = 91.0
+offset_right = -9.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdvfk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7ft05")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4ag8t")
+text = "RESTART"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1142393107]
+anchor_mode = 0
+
+[connection signal="pressed" from="ui/gameover panel/restart" to="." method="_on_restart_pressed"]
