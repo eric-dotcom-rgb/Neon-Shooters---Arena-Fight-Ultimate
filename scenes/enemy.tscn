@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dkieh3jrq0fs8"]
+
+[ext_resource type="Script" uid="uid://cxvij66wruhv1" path="res://scripts/enemy.gd" id="1_7p1mj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kd4fp"]
+radius = 150.0
+
+[node name="enemy" type="CharacterBody2D" unique_id=1110817139 groups=["enemies"]]
+script = ExtResource("1_7p1mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440674722]
+shape = SubResource("CircleShape2D_kd4fp")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=338789971]
+color = Color(1.3706126, 0, 1.3706126, 1)
+polygon = PackedVector2Array(-150, -2, -136, -27, -142, -43, -123, -67, -122, -84, -119, -107, -94, -113, -77, -132, -63, -125, -32, -137, 0, -159, 25, -138, 51, -141, 59, -117, 88, -126, 101, -110, 127, -100, 120, -86, 130, -68, 140, -53, 151, -44, 140, -26, 153, -8, 147, 2, 125, 17, 124, 43, 137, 48, 123, 50, 133, 73, 122, 86, 117, 96, 93, 105, 82, 103, 79, 126, 42, 131, 15, 151, 7, 135, -40, 153, -46, 132, -74, 123, -91, 103, -123, 103, -112, 79, -123, 55, -132, 34, -150, 28, -133, 5)

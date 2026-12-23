@@ -1,3 +1,23 @@
 [gd_scene format=3 uid="uid://cxcplsk46sg6m"]
 
+[ext_resource type="PackedScene" uid="uid://yks0hoye6ykx" path="res://scenes/player.tscn" id="1_e05a3"]
+[ext_resource type="Script" uid="uid://bdxa25htk7i7k" path="res://scripts/arena.gd" id="1_wl4x5"]
+
+[sub_resource type="Environment" id="Environment_biyew"]
+background_mode = 3
+glow_enabled = true
+
 [node name="arena" type="Node2D" unique_id=1147781315]
+script = ExtResource("1_wl4x5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1275427444]
+environment = SubResource("Environment_biyew")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1002762450]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="player" parent="." unique_id=536980316 instance=ExtResource("1_e05a3")]
+position = Vector2(951, 558)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://yks0hoye6ykx"]
+
+[ext_resource type="Script" uid="uid://btgy6ormc03qs" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3vyb7"]
+radius = 39.00775
+height = 362.011
+
+[node name="player" type="CharacterBody2D" unique_id=536980316]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=411293739]
+position = Vector2(23.000002, -5.355105e-09)
+rotation = 1.5739893
+shape = SubResource("CapsuleShape2D_3vyb7")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1759434742]
+position = Vector2(-185, 78)
+color = Color(0, 0.7119361, 0.100903235, 1)
+polygon = PackedVector2Array(44, -62, 58, -55, 87, -55, 113, -64, 146, -55, 79, -44, 91, -34, 151, -42, 228, -52, 399, -36, 345, -60, 412, -60, 352, -71, 327, -68, 246, -75, 252, -102, 217, -133, 140, -137, 76, -123, 37, -97, 21, -72, 22, -61)
+
+[node name="muzzle" type="Marker2D" parent="." unique_id=1491850795]
+position = Vector2(164, 27)
