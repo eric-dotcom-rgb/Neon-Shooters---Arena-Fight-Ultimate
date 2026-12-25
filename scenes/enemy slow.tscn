@@ -10,6 +10,7 @@ script = ExtResource("1_g1fv5")
 speed = 90.0
 hp = 6
 score_value = 50
+coin_value = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440674722]
 position = Vector2(-1, 3)

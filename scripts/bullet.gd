@@ -13,5 +13,6 @@ func _on_visible_on_screen_notifier_2d_screen_exited():
 func _on_body_entered(body: Node2D) -> void:
 	#se l'oggetto colpito appartiene al gruppo "enemies", gli fa danno e distrugge il proiettile
 	if body.is_in_group("enemies"):
-		body.take_damage(1)
+		var tot_damage = 1 + GameData.upg_damage_level
+		body.take_damage(tot_damage)
 		queue_free()

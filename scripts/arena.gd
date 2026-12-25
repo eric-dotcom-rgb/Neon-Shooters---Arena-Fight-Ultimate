@@ -10,6 +10,7 @@ var enemy_scene = preload("res://scenes/enemy.tscn")
 @onready var level_label = $ui/level
 @onready var levelup_panel = $"ui/levelup panel"
 @onready var upgbuttons = [$"ui/levelup panel/VBoxContainer/upgbutton1", $"ui/levelup panel/VBoxContainer/upgbutton2", $"ui/levelup panel/VBoxContainer/upgbutton3"]
+@onready var pause_panel = $"ui/pause panel"
 
 var enemy_basic = preload("res://scenes/enemy.tscn")
 var enemy_fast = preload("res://scenes/enemy fast.tscn")
@@ -38,7 +39,10 @@ func _ready():
 	get_tree().paused = false
 	game_over_panel.visible = false
 	levelup_panel.visible = false
+	pause_panel.visible = false
 	update_ui()
+	
+	hp = hp + (GameData.upg_hp_level * 20)
 	
 	#collega il segnale del danno del giocatore
 	player.player_hit.connect(_on_player_hit)
@@ -68,9 +72,19 @@ func trigger_game_over():
 	get_tree().paused = true                #mette in pausa tutta l'azione di gioco
 
 
-func _on_enemy_died(points):
+func _on_enemy_died(points, coins):
 	score += points
+	var multiplier = 1 + (GameData.upg_coin_magnet_level * .2)       #calcola col moltiplicatore delle monete la quantita delle monete
+	var tot_coins = roundi(coins * multiplier)
+	
+	GameData.coins += tot_coins
+	
+	if score > GameData.high_score:
+		GameData.high_score = score
+	GameData.save_data()
+	
 	shake_strength = 6.0
+	
 	update_ui()
 	
 	#ogni volta che fa punti riduce l'attesa(min 0.45 sec)
@@ -181,3 +195,26 @@ func spawn_enemy():
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _unhandled_input(event):
+	if event.is_action_pressed("pause") and not game_over_panel.visible and not levelup_panel.visible:
+		toggle_pause()
+
+
+func toggle_pause():
+	var is_paused = not get_tree().paused
+	get_tree().paused = is_paused
+	pause_panel.visible = is_paused
+	
+	if not is_paused:
+		spawn_loop()           #riavvia spawn quando esci da pause
+
+
+func _on_resume_pressed() -> void:
+	toggle_pause()
+
+
+func _on_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")

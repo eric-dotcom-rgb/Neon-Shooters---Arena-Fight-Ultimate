@@ -14,6 +14,10 @@ var bullet_scene = preload("res://scenes/bullet.tscn")
 
 
 
+func _ready():
+	speed += GameData.upg_speed_level * 30
+
+
 func _physics_process(_delta):
 	var direction = Input.get_vector("left", "right", "up", "down")
 	velocity = direction * speed

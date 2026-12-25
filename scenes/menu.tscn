@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://det1g1y2qbqo2"]
+
+[ext_resource type="Script" uid="uid://cskbbg7v6jmyg" path="res://scripts/menu.gd" id="1_con2f"]
+[ext_resource type="FontFile" uid="uid://byv5lp2hyn3vk" path="res://assets/font/Honk/Honk-Regular-VariableFont_MORF,SHLN.ttf" id="1_vjb58"]
+[ext_resource type="FontFile" uid="uid://5pquycgiikx0" path="res://assets/font/Zen_Dots/ZenDots-Regular.ttf" id="2_con2f"]
+
+[sub_resource type="Environment" id="Environment_biyew"]
+background_mode = 3
+glow_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_biyew"]
+bg_color = Color(1.67806, 0.7347555, 1.1190649, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kd4fp"]
+bg_color = Color(0.9653411, 0.24563466, 0.5810318, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 15
+shadow_color = Color(0.12156863, 0.12156863, 0.12156863, 0.8509804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxepp"]
+bg_color = Color(1.4265122, 0.4342955, 0.8814918, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 15
+
+[node name="menu" type="Control" unique_id=1745228582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_con2f")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=574042762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=856998423]
+environment = SubResource("Environment_biyew")
+
+[node name="title" type="Label" parent="." unique_id=855389617]
+custom_minimum_size = Vector2(1200, 150)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -596.0
+offset_top = 8.0
+offset_right = 604.0
+offset_bottom = 191.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_vjb58")
+theme_override_font_sizes/font_size = 150
+text = "NEON SHOOTERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="description" type="Label" parent="." unique_id=1020479020]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -553.0
+offset_top = 179.0
+offset_right = 553.0
+offset_bottom = 222.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 35
+text = "Eliminate all the enemies and set the highest score!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="stats" type="Label" parent="." unique_id=1486694579]
+custom_minimum_size = Vector2(700, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -889.0
+offset_top = -90.0
+offset_right = -189.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1102712328]
+custom_minimum_size = Vector2(1000, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -172.0
+offset_right = 899.0
+offset_bottom = 528.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="arcade" type="Button" parent="VBoxContainer" unique_id=1587079693]
+custom_minimum_size = Vector2(800, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_biyew")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kd4fp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
+text = "ARCADE MODE"
+
+[node name="fight" type="Button" parent="VBoxContainer" unique_id=1855051147]
+custom_minimum_size = Vector2(800, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_biyew")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kd4fp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
+text = "FIGHT MODE (Levels & Boss)"
+
+[node name="upgshop" type="Button" parent="VBoxContainer" unique_id=2144360453]
+custom_minimum_size = Vector2(800, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_biyew")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kd4fp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
+text = "UPGRADES SHOP"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=679986477]
+custom_minimum_size = Vector2(800, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_biyew")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kd4fp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/arcade" to="." method="_on_arcade_pressed"]
+[connection signal="pressed" from="VBoxContainer/fight" to="." method="_on_fight_pressed"]
+[connection signal="pressed" from="VBoxContainer/upgshop" to="." method="_on_upgshop_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

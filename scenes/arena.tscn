@@ -100,6 +100,52 @@ corner_detail = 10
 shadow_size = 1
 shadow_offset = Vector2(1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shrjh"]
+bg_color = Color(0.68584347, 0.68584347, 0.68584347, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5u64o"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+corner_detail = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3o1sd"]
+bg_color = Color(0.4045111, 0.40451118, 0.40451103, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl72t"]
+bg_color = Color(0.22670737, 0.22670755, 0.22670743, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+corner_detail = 20
+shadow_color = Color(0.051970966, 0.05197096, 0.05197095, 0.79607844)
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjwir"]
+bg_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+corner_detail = 20
+shadow_color = Color(0.09019608, 0.09019608, 0.09019608, 0.8)
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
 [node name="arena" type="Node2D" unique_id=1147781315]
 script = ExtResource("1_wl4x5")
 
@@ -293,6 +339,69 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_diuls")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bvigr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_y2wd8")
 
+[node name="pause panel" type="Panel" parent="ui" unique_id=1706531432]
+process_mode = 2
+visible = false
+custom_minimum_size = Vector2(950, 680)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_shrjh")
+
+[node name="text" type="Label" parent="ui/pause panel" unique_id=798237366]
+custom_minimum_size = Vector2(800, 100)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -398.0
+offset_top = 59.0
+offset_right = 402.0
+offset_bottom = 206.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_olpmc")
+theme_override_font_sizes/font_size = 120
+theme_override_styles/normal = SubResource("StyleBoxFlat_5u64o")
+text = "GAME PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="resume" type="Button" parent="ui/pause panel" unique_id=567506380]
+custom_minimum_size = Vector2(700, 100)
+layout_mode = 0
+offset_left = 132.0
+offset_top = 288.0
+offset_right = 832.0
+offset_bottom = 388.0
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_3o1sd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wl72t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mjwir")
+text = "RESUME"
+
+[node name="menu" type="Button" parent="ui/pause panel" unique_id=1779701047]
+custom_minimum_size = Vector2(700, 100)
+layout_mode = 0
+offset_left = 132.0
+offset_top = 477.0
+offset_right = 832.0
+offset_bottom = 577.0
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_3o1sd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wl72t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mjwir")
+text = "MAIN MENU"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1142393107]
 anchor_mode = 0
 
@@ -300,3 +409,5 @@ anchor_mode = 0
 [connection signal="pressed" from="ui/levelup panel/VBoxContainer/upgbutton1" to="." method="_on_upgbutton_1_pressed"]
 [connection signal="pressed" from="ui/levelup panel/VBoxContainer/upgbutton2" to="." method="_on_upgbutton_2_pressed"]
 [connection signal="pressed" from="ui/levelup panel/VBoxContainer/upgbutton3" to="." method="_on_upgbutton_3_pressed"]
+[connection signal="pressed" from="ui/pause panel/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="ui/pause panel/menu" to="." method="_on_menu_pressed"]
