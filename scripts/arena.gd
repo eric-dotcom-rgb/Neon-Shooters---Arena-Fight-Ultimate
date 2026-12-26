@@ -11,16 +11,19 @@ var enemy_scene = preload("res://scenes/enemy.tscn")
 @onready var levelup_panel = $"ui/levelup panel"
 @onready var upgbuttons = [$"ui/levelup panel/VBoxContainer/upgbutton1", $"ui/levelup panel/VBoxContainer/upgbutton2", $"ui/levelup panel/VBoxContainer/upgbutton3"]
 @onready var pause_panel = $"ui/pause panel"
+@onready var boss_bar = $"ui/boss bar"
 
 var enemy_basic = preload("res://scenes/enemy.tscn")
 var enemy_fast = preload("res://scenes/enemy fast.tscn")
 var enemy_slow = preload("res://scenes/enemy slow.tscn")
+var boss_scene = preload("res://scenes/boss.tscn")
 
 var spawn_delay = 1.5               #tempo iniziale tra uno spawn e l'altro
 
-var shake_strength = 0.0
+var shake_strength = 0
 
 var hp = 100
+var max_hp = 100
 var score = 0
 
 var level = 1
@@ -34,15 +37,23 @@ var all_upgrades = [
 	"Nano Repair (+30 HP)"
 ]
 
+#variabili per fightmode
+var stage = 1
+var kills_in_stage = 0
+var kills_needed = 15
+var boss_active = false
+
 
 func _ready():
 	get_tree().paused = false
 	game_over_panel.visible = false
 	levelup_panel.visible = false
 	pause_panel.visible = false
-	update_ui()
+	boss_bar.visible = false
 	
-	hp = hp + (GameData.upg_hp_level * 20)
+	max_hp = 100 + (GameData.upg_hp_level * 20)
+	hp = max_hp
+	update_ui()
 	
 	#collega il segnale del danno del giocatore
 	player.player_hit.connect(_on_player_hit)
@@ -52,12 +63,19 @@ func _ready():
 func update_ui():
 	hp_label.text = "HP: " + str(hp)
 	score_label.text = "Score: " + str(score)
-	level_label.text = "LEVEL " + str(level)
+	if GameData.game_mode == "fight":
+		if boss_active == true:
+			level_label.text = "STAGE "+ str(stage) + " - BOSS!"
+		else:
+			level_label.text = "STAGE " + str(stage) + " (" + str(kills_in_stage) + " | " + str(kills_needed) + ")"
+	
+	else:
+		level_label.text = "LEVEL " + str(level)
 
 
 func _on_player_hit(damage):
 	hp -= damage
-	shake_strength = 18.0
+	shake_strength = 18
 	
 	if hp < 0:
 		hp = 0
@@ -83,16 +101,22 @@ func _on_enemy_died(points, coins):
 		GameData.high_score = score
 	GameData.save_data()
 	
-	shake_strength = 6.0
+	shake_strength = 6
 	
 	update_ui()
 	
 	#ogni volta che fa punti riduce l'attesa(min 0.45 sec)
-	spawn_delay = max(0.45, spawn_delay - 0.015)
+	spawn_delay = max(.45, spawn_delay - .015)
 	
 	if score >= next_level_score:
 		trigger_level_up()
-
+	
+	if GameData.game_mode == "fight" and not boss_active:
+		kills_in_stage += 1
+		update_ui()
+		
+		if kills_in_stage >= kills_needed:
+			spawn_boss()
 
 func trigger_level_up():
 	level += 1
@@ -115,7 +139,7 @@ func select_upgrade(choice_index: int):
 	var chosen = upgbuttons[choice_index].text
 	
 	if chosen == "Nano Repair (+30 HP)":
-		hp = min(100, hp + 30)
+		hp = min(max_hp, hp + 30)
 		update_ui()
 	elif chosen == "Multishot (+1 extra laser)":
 		player.apply_upgrade("multishot")
@@ -143,22 +167,25 @@ func _on_upgbutton_3_pressed() -> void:
 
 func _process(delta):
 	if shake_strength > 0:
-		shake_strength -= 40.0 * delta
+		shake_strength -= 40 * delta
 		camera.offset = Vector2(
 			randf_range(-shake_strength, shake_strength),
 			randf_range(-shake_strength, shake_strength)
 		)
 	else:
-		shake_strength = 0.0
+		shake_strength = 0
 		camera.offset = Vector2.ZERO
 
 
 func spawn_loop():
 	while not get_tree().paused:
 		await get_tree().create_timer(spawn_delay).timeout
+		
 		if get_tree().paused:
 			return
-		spawn_enemy()
+		
+		if not boss_active:
+			spawn_enemy()
 
 
 func spawn_enemy():
@@ -218,3 +245,61 @@ func _on_resume_pressed() -> void:
 func _on_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+
+#-------------------------------- BLOCCO BOSS(FIGHT MODE)
+func spawn_boss():
+	boss_active = true
+	update_ui()
+	
+	var boss = boss_scene.instantiate()
+	
+	#varia vita/premi in base a stage attuale
+	boss.max_hp = 80 * stage
+	boss.score_value = 500 + ((stage -1) * 50)
+	boss.coin_value = 50 + ((stage -1) * 20)
+	
+	boss.boss_hp_changed.connect(_on_boss_hp_changed)
+	boss.boss_died.connect(_on_boss_died)
+	
+	#calcolo delle variabili dei colpi
+	var bonus_steps = int((stage -1)/2)    #ogni 2 stage aggiunge uno scatto(un bonus step)
+	
+	boss.radial_bullets = min(12, 8 + bonus_steps)     #massimo di 12 colpi, da 8 aggiunge 1 ogni scatto
+	boss.bullet_damage = 15 + (bonus_steps * 5)      #aggiunge 5 di danno ogni scatto
+	
+	#entrata di boss
+	var viewport_size = get_viewport_rect().size
+	boss.global_position = Vector2(viewport_size.x/2, -60)
+	
+	add_child.call_deferred(boss)
+	
+	boss_bar.max_value = boss.max_hp
+	boss_bar.value = boss.max_hp
+	boss_bar.visible = true
+
+
+func _on_boss_hp_changed(current_hp, boss_max_hp):
+	boss_bar.max_value = boss_max_hp
+	boss_bar.value = current_hp
+
+
+func _on_boss_died(points,coins):
+	boss_active = false
+	boss_bar.visible = false
+	shake_strength = 25
+	
+	#assegnazione punti|monete
+	score += points
+	var bonus_multipier = 1 + (GameData.upg_coin_magnet_level * 0.2)
+	GameData.coins += roundi(coins * bonus_multipier)
+	
+	if score > GameData.high_score:
+		GameData.high_score = score
+	GameData.save_data()
+	
+	#stage successivo
+	stage += 1
+	kills_in_stage = 0
+	kills_needed += 5
+	update_ui()

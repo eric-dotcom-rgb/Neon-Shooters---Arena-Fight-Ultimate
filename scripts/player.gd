@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @onready var muzzle = $muzzle
 
+@export var immunity_time = .4
+
 signal player_hit                       #segnale personalizzato che avvisa l'Arena quando prende danno
 
 var speed = 350.0
@@ -65,6 +67,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 func start_invulnerability():
 	is_invulnerable = true                                                
 	modulate.a = 0.4
-	await get_tree().create_timer(0.8).timeout            #fa lampeggiare la navicella per 0.8sec
-	modulate.a = 1.0
+	await get_tree().create_timer(immunity_time).timeout            #fa immune la navicella per 0.8sec
+	modulate.a = 1
 	is_invulnerable = false

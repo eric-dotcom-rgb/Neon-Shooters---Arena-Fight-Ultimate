@@ -146,6 +146,26 @@ shadow_color = Color(0.09019608, 0.09019608, 0.09019608, 0.8)
 shadow_size = 1
 shadow_offset = Vector2(1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8siun"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.8627451)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 15
+expand_margin_left = 2.0
+expand_margin_top = 1.0
+expand_margin_right = 2.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdr84"]
+bg_color = Color(1.740947, 0.5321197, 1.440487, 0.8784314)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 15
+
 [node name="arena" type="Node2D" unique_id=1147781315]
 script = ExtResource("1_wl4x5")
 
@@ -401,6 +421,22 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_3o1sd")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_wl72t")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mjwir")
 text = "MAIN MENU"
+
+[node name="boss bar" type="ProgressBar" parent="ui" unique_id=1228902831]
+visible = false
+custom_minimum_size = Vector2(500, 30)
+custom_maximum_size = Vector2(500, 30)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -247.0
+offset_top = 87.0
+offset_right = 253.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_8siun")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qdr84")
+show_percentage = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1142393107]
 anchor_mode = 0
