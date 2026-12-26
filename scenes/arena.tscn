@@ -213,6 +213,26 @@ text = "SCORE : 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="session coins label" type="Label" parent="ui" unique_id=1074121951]
+custom_minimum_size = Vector2(250, 50)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -283.0
+offset_top = -83.0
+offset_right = -33.0
+offset_bottom = -33.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_dpxgc")
+text = "COINS : + 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="gameover panel" type="Panel" parent="ui" unique_id=1069576452]
 process_mode = 2
 visible = false
@@ -273,6 +293,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_4ag8t")
 text = "RESTART"
 
 [node name="level" type="Label" parent="ui" unique_id=1715788056]
+custom_minimum_size = Vector2(200, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

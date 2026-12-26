@@ -13,8 +13,14 @@ position = Vector2(32, -1.5)
 shape = SubResource("RectangleShape2D_kd4fp")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1672328512]
+position = Vector2(1, -1)
 color = Color(0.20371, 1.8247963, 1.8247963, 1)
-polygon = PackedVector2Array(-12, -15, -16, -13, -19, -10, -20, -6, -20, -1, -18, 2, -17, 5, -12, 7, -7, 9, 1, 9, 72, 9, 77, 9, 80, 7, 83, 4, 88, 1, 90, -3, 86, -8, 80, -11, 74, -15, 69, -16, 65, -16, 59, -16, -5, -16)
+polygon = PackedVector2Array(-12, -15, -16, -13, -19, -10, -20, -6, -20, -1, -19, 3, -16, 6, -12, 8, -6, 9, 72, 9, 72, 9, 80, 7, 85, 4, 89, 0, 90, -3, 89, -6, 85, -10, 80, -13, 72, -16, -5, -16)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=56574351]
+position = Vector2(3, -1)
+color = Color(0.32108957, 0.78939337, 0.9321459, 1)
+polygon = PackedVector2Array(-16, -1, -16, -5, -14, -9, -11, -11, 59, -11, 64, -10, 68, -8, 72, -5, 76, -3, 72, -2, 68, 1, 65, 2, 59, 4, -11, 4, -14, 2)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=762581987]
 

@@ -12,11 +12,14 @@ var enemy_scene = preload("res://scenes/enemy.tscn")
 @onready var upgbuttons = [$"ui/levelup panel/VBoxContainer/upgbutton1", $"ui/levelup panel/VBoxContainer/upgbutton2", $"ui/levelup panel/VBoxContainer/upgbutton3"]
 @onready var pause_panel = $"ui/pause panel"
 @onready var boss_bar = $"ui/boss bar"
+@onready var session_coins_label = $"ui/session coins label"
 
 var enemy_basic = preload("res://scenes/enemy.tscn")
 var enemy_fast = preload("res://scenes/enemy fast.tscn")
 var enemy_slow = preload("res://scenes/enemy slow.tscn")
 var boss_scene = preload("res://scenes/boss.tscn")
+var enemy_sniper = preload("res://scenes/enemy sniper.tscn")
+var enemy_splitter = preload("res://scenes/enemy splitter.tscn")
 
 var spawn_delay = 1.5               #tempo iniziale tra uno spawn e l'altro
 
@@ -25,6 +28,7 @@ var shake_strength = 0
 var hp = 100
 var max_hp = 100
 var score = 0
+var session_coins = 0
 
 var level = 1
 var next_level_score = 200            #punti necessari per primo LevelUp
@@ -62,7 +66,8 @@ func _ready():
 
 func update_ui():
 	hp_label.text = "HP: " + str(hp)
-	score_label.text = "Score: " + str(score)
+	score_label.text = "SCORE: " + str(score)
+	session_coins_label.text = "COINS: +" + str(session_coins)
 	if GameData.game_mode == "fight":
 		if boss_active == true:
 			level_label.text = "STAGE "+ str(stage) + " - BOSS!"
@@ -95,6 +100,7 @@ func _on_enemy_died(points, coins):
 	var multiplier = 1 + (GameData.upg_coin_magnet_level * .2)       #calcola col moltiplicatore delle monete la quantita delle monete
 	var tot_coins = roundi(coins * multiplier)
 	
+	session_coins += tot_coins
 	GameData.coins += tot_coins
 	
 	if score > GameData.high_score:
@@ -192,10 +198,15 @@ func spawn_enemy():
 	#estrae a sorte quale nemico far apparire
 	var roll = randf()
 	var chosen_scene = enemy_basic
-	if roll < 0.15:
-		chosen_scene = enemy_slow     #15% di probabilità
-	elif roll < 0.45:
-		chosen_scene = enemy_fast      #30% di probabilità
+	
+	if roll < 0.12:
+		chosen_scene = enemy_slow     #12% di probabilità per enemy lento
+	elif roll < 0.26:
+		chosen_scene = enemy_sniper        #14% di probabilità per enemy sniper
+	elif roll < 0.40:
+		chosen_scene = enemy_splitter         #14% di probabilità per enemy splitter
+	elif roll < 0.65:
+		chosen_scene = enemy_fast      #25% di probabilità per enemy veloce
 	
 	var enemy = chosen_scene.instantiate()
 	enemy.enemy_died.connect(_on_enemy_died)         #collega il segnale di morte del singolo nemico per aumentare i punti
@@ -263,7 +274,7 @@ func spawn_boss():
 	boss.boss_died.connect(_on_boss_died)
 	
 	#calcolo delle variabili dei colpi
-	var bonus_steps = int((stage -1)/2)    #ogni 2 stage aggiunge uno scatto(un bonus step)
+	var bonus_steps = int((stage -1) / 2.0)    #ogni 2 stage aggiunge uno scatto(un bonus step)
 	
 	boss.radial_bullets = min(12, 8 + bonus_steps)     #massimo di 12 colpi, da 8 aggiunge 1 ogni scatto
 	boss.bullet_damage = 15 + (bonus_steps * 5)      #aggiunge 5 di danno ogni scatto
@@ -291,15 +302,23 @@ func _on_boss_died(points,coins):
 	
 	#assegnazione punti|monete
 	score += points
-	var bonus_multipier = 1 + (GameData.upg_coin_magnet_level * 0.2)
-	GameData.coins += roundi(coins * bonus_multipier)
+	var bonus_multiplier = 1 + (GameData.upg_coin_magnet_level * 0.2)
+	var tot_coins = roundi(coins * bonus_multiplier)
+	
+	session_coins += tot_coins
+	GameData.coins += tot_coins
 	
 	if score > GameData.high_score:
 		GameData.high_score = score
-	GameData.save_data()
 	
 	#stage successivo
 	stage += 1
+	
+	if stage > GameData.max_stage:
+		GameData.max_stage = stage
+		
+	GameData.save_data()
+	
 	kills_in_stage = 0
 	kills_needed += 5
 	update_ui()

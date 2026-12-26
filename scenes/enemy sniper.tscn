@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://vm84au3ppd5"]
+
+[ext_resource type="Script" uid="uid://bvy0rp8e6scdt" path="res://scripts/enemy_sniper.gd" id="1_y73ku"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kd4fp"]
+radius = 150.0
+
+[node name="enemy sniper" type="CharacterBody2D" unique_id=1110817139 groups=["enemies"]]
+script = ExtResource("1_y73ku")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440674722]
+shape = SubResource("CircleShape2D_kd4fp")
+
+[node name="visuals" type="Node2D" parent="." unique_id=192095237]
+
+[node name="Polygon2D" type="Polygon2D" parent="visuals" unique_id=224649878]
+color = Color(0.88093984, 0.6037848, 0.39984465, 1)
+polygon = PackedVector2Array(-135, 0, -128, -4, -128, -16, -143, -28, -121, -28, -106, -10, -23, -10, -11, -43, -11, -93, -29, -99, -33, -132, -13, -131, -1, -116, 17, -116, 32, -132, 50, -131, 39, -96, 24, -91, 23, -42, 56, -15, 120, -15, 138, -6, 138, 35, 117, 55, 32, 73, 33, 103, 57, 103, 73, 120, 56, 137, -48, 137, -83, 118, -49, 104, 4, 104, -28, 75, -39, 33, -84, 33, -91, 25, -91, 14, -82, 5, -106, 5, -117, 19, -146, 19, -128, 12, -128, 4)
+
+[node name="Polygon2D2" type="Polygon2D" parent="visuals" unique_id=501316407]
+color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+polygon = PackedVector2Array(-82, 5, -28, 5, -28, 28, -35, 33, -84, 33, -89, 24, -89, 14, -82, 8)
+
+[node name="Polygon2D3" type="Polygon2D" parent="visuals" unique_id=1792165631]
+color = Color(0.6789437, 0.6789437, 0.6789437, 1)
+polygon = PackedVector2Array(-76, 33, -76, 15, -72, 10, -68, 10, -72, 16, -72, 33)
+
+[node name="Polygon2D4" type="Polygon2D" parent="visuals" unique_id=1969737103]
+position = Vector2(9, 0)
+color = Color(0.6789437, 0.6789437, 0.6789437, 1)
+polygon = PackedVector2Array(-76, 33, -76, 15, -72, 10, -68, 10, -72, 16, -72, 33)
+
+[node name="Polygon2D5" type="Polygon2D" parent="visuals" unique_id=1502262662]
+position = Vector2(18, 0)
+color = Color(0.6789437, 0.6789437, 0.6789437, 1)
+polygon = PackedVector2Array(-76, 33, -76, 15, -72, 10, -68, 10, -72, 16, -72, 33)
+
+[node name="Polygon2D6" type="Polygon2D" parent="visuals" unique_id=1330856638]
+position = Vector2(27, 0)
+color = Color(0.6789437, 0.6789437, 0.6789437, 1)
+polygon = PackedVector2Array(-76, 33, -76, 15, -72, 10, -68, 10, -72, 16, -72, 33)
+
+[node name="Polygon2D7" type="Polygon2D" parent="visuals" unique_id=747221167]
+color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+polygon = PackedVector2Array(-128, 4, -128, -4, -127, -16, -117, -16, -107, -8, -107, 2, -120, 13, -127, 13)
+
+[node name="Polygon2D8" type="Polygon2D" parent="visuals" unique_id=2054560912]
+color = Color(0.37413925, 0.37413928, 0.37413922, 1)
+polygon = PackedVector2Array(-128, 13, -120, 13, -107, 2, -106, 5, -117, 18, -139, 18)
+
+[node name="Polygon2D9" type="Polygon2D" parent="visuals" unique_id=340597166]
+color = Color(0.3515629, 0.3515629, 0.35156286, 1)
+polygon = PackedVector2Array(-107, -8, -106, -10, -122, -27, -138, -27, -128, -16, -117, -16)
+
+[node name="Polygon2D10" type="Polygon2D" parent="visuals" unique_id=349624741]
+color = Color(1.353256, 0.5837601, 0.039215688, 1)
+polygon = PackedVector2Array(-128, 4, -128, -4, -133, -1, -133, 1)
+
+[node name="Polygon2D11" type="Polygon2D" parent="visuals" unique_id=1471442215]
+color = Color(0.40069774, 0.40069774, 0.40069768, 1)
+polygon = PackedVector2Array(-23, -10, 97, -10, 97, -15, 56, -15, 23, -42, 24, -91, 39, -96, 17, -116, -31, -116, -29, -99, -11, -93, -11, -43)
+
+[node name="Polygon2D12" type="Polygon2D" parent="visuals" unique_id=664051305]
+color = Color(0.15487596, 0.154876, 0.15487596, 1)
+polygon = PackedVector2Array(-31, -116, -33, -132, -27, -132, -17, -116)
+
+[node name="Polygon2D13" type="Polygon2D" parent="visuals" unique_id=224851465]
+color = Color(0.103743516, 0.10374353, 0.103743516, 1)
+polygon = PackedVector2Array(39, -96, 24, -109, 45, -132, 50, -131)
+
+[node name="Polygon2D14" type="Polygon2D" parent="visuals" unique_id=1646772671]
+color = Color(0.31431612, 0.31431612, 0.3143161, 1)
+polygon = PackedVector2Array(-24, -111, -24, -103, 2, -93, 2, -35, -5, -14, 44, -14, 18, -37, 17, -93, 27, -98, 15, -112)
+
+[node name="Polygon2D15" type="Polygon2D" parent="visuals" unique_id=536457653]
+color = Color(0.5014065, 0.50140655, 0.50140643, 1)
+polygon = PackedVector2Array(-2, -16, 5, -36, 5, -96, -20, -104, -20, -109, 13, -109, 22, -98, 15, -95, 15, -35, 37, -16)
+
+[node name="Polygon2D16" type="Polygon2D" parent="visuals" unique_id=1856202060]
+color = Color(0.6960608, 0.28241003, 0.18920761, 1)
+polygon = PackedVector2Array(-48, 137, -83, 118, -49, 104, -41, 115, 68, 115, 73, 120, 68, 125, -41, 123)
+
+[node name="Polygon2D17" type="Polygon2D" parent="visuals" unique_id=1118709597]
+color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+polygon = PackedVector2Array(-28, 5, 0, 5, 13, -3, 23, 5, 36, -2, 46, 5, 58, -3, 70, 5, 82, -4, 93, 4, 106, -4, 115, 3, 124, -3, 132, 3, 128, 7, 123, 3, 115, 9, 106, 3, 93, 11, 82, 3, 70, 12, 58, 4, 46, 12, 35, 4, 22, 11, 12, 3, 0, 13, -28, 13)
+
+[node name="Polygon2D18" type="Polygon2D" parent="visuals" unique_id=880820612]
+color = Color(0.34781694, 0.34781697, 0.3478169, 1)
+polygon = PackedVector2Array(-28, 13, 0, 13, 53, 44, 107, 33, 130, 17, 138, 17, 138, 35, 117, 55, 32, 73, -19, 38, -28, 38)
+
+[node name="Polygon2D19" type="Polygon2D" parent="visuals" unique_id=116220658]
+color = Color(0.6627451, 0.12156863, 0.12156863, 1)
+polygon = PackedVector2Array(-28, 28, -28, 38, -19, 38, 32, 73, 33, 97, 15, 97, 15, 76, -19, 42, -29, 42, -35, 38, -35, 33)
+
+[node name="Polygon2D20" type="Polygon2D" parent="visuals" unique_id=1747061540]
+color = Color(0.38039216, 1, 1, 1)
+polygon = PackedVector2Array(-39, 33, -28, 75, 4, 104, 8, 104, -25, 74)

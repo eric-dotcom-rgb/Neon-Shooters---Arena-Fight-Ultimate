@@ -4,7 +4,7 @@ extends Control
 
 func _ready():
 	get_tree().paused = false
-	stats_label.text = "Best Score: " + str(GameData.high_score) + " \nCoins: " + str(GameData.coins)
+	stats_label.text = "Best Score: " + str(GameData.high_score) + "\n\nBest Stage: " + str(GameData.max_stage) + " \n\nCoins: " + str(GameData.coins)
 
 
 func _on_arcade_pressed() -> void:
