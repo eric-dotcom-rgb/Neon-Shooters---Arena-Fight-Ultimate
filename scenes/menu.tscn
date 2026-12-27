@@ -116,15 +116,15 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -101.0
-offset_top = -172.0
+offset_top = -256.0
 offset_right = 899.0
-offset_bottom = 528.0
+offset_bottom = 534.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 15
 
 [node name="arcade" type="Button" parent="VBoxContainer" unique_id=1587079693]
-custom_minimum_size = Vector2(800, 150)
+custom_minimum_size = Vector2(800, 140)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
@@ -137,7 +137,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
 text = "ARCADE MODE"
 
 [node name="fight" type="Button" parent="VBoxContainer" unique_id=1855051147]
-custom_minimum_size = Vector2(800, 150)
+custom_minimum_size = Vector2(800, 140)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
@@ -150,7 +150,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
 text = "FIGHT MODE (Levels & Boss)"
 
 [node name="upgshop" type="Button" parent="VBoxContainer" unique_id=2144360453]
-custom_minimum_size = Vector2(800, 150)
+custom_minimum_size = Vector2(800, 140)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
@@ -162,8 +162,21 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_kd4fp")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
 text = "UPGRADES SHOP"
 
+[node name="tekshop" type="Button" parent="VBoxContainer" unique_id=688696013]
+custom_minimum_size = Vector2(800, 140)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_biyew")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kd4fp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxepp")
+text = "TEK SHOP"
+
 [node name="quit" type="Button" parent="VBoxContainer" unique_id=679986477]
-custom_minimum_size = Vector2(800, 150)
+custom_minimum_size = Vector2(800, 140)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
@@ -178,4 +191,5 @@ text = "QUIT"
 [connection signal="pressed" from="VBoxContainer/arcade" to="." method="_on_arcade_pressed"]
 [connection signal="pressed" from="VBoxContainer/fight" to="." method="_on_fight_pressed"]
 [connection signal="pressed" from="VBoxContainer/upgshop" to="." method="_on_upgshop_pressed"]
+[connection signal="pressed" from="VBoxContainer/tekshop" to="." method="_on_tekshop_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

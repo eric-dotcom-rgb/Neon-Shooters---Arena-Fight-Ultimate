@@ -14,6 +14,7 @@ var enemy_scene = preload("res://scenes/enemy.tscn")
 @onready var boss_bar = $"ui/boss bar"
 @onready var session_coins_label = $"ui/session coins label"
 @onready var dash_label = $"ui/dash label"
+@onready var tek_label = $"ui/tek label"
 
 var enemy_basic = preload("res://scenes/enemy.tscn")
 var enemy_fast = preload("res://scenes/enemy fast.tscn")
@@ -72,6 +73,8 @@ func update_ui():
 	hp_label.text = "HP: " + str(hp)
 	score_label.text = "SCORE: " + str(score)
 	session_coins_label.text = "COINS: +" + str(session_coins)
+	tek_label.text = "[1] Nuke: " + str(GameData.nuke_charges) + " | [2] Overdrive: " + str(GameData.overdrive_charges)
+	
 	if GameData.game_mode == "fight":
 		if boss_active == true:
 			level_label.text = "STAGE "+ str(stage) + " - BOSS!"
@@ -282,6 +285,12 @@ func _on_restart_pressed() -> void:
 func _unhandled_input(event):
 	if event.is_action_pressed("pause") and not game_over_panel.visible and not levelup_panel.visible:
 		toggle_pause()
+	
+	if not get_tree().paused:
+		if event.is_action_pressed("use_nuke") and GameData.nuke_charges > 0:
+			use_nuke()
+		elif event.is_action_pressed("use_overdrive") and GameData.overdrive_charges > 0:
+			use_overdrive()
 
 
 func toggle_pause():
@@ -369,3 +378,23 @@ func _on_boss_died(points,coins):
 	kills_in_stage = 0
 	kills_needed += 5
 	update_ui()
+
+func use_nuke():
+	GameData.nuke_charges -= 1
+	GameData.save_data()
+	update_ui()
+	shake_strength = 35
+	
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(enemy) and enemy.has_method("take_damage"):
+			if enemy.name.contains("boss"):
+				enemy.take_damage(100)
+			else:
+				enemy.take_damage(9999)
+
+
+func use_overdrive():
+	GameData.overdrive_charges -= 1
+	GameData.save_data()
+	update_ui()
+	player.activate_overdrive()

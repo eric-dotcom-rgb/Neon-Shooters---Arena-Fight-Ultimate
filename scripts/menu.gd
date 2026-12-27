@@ -21,5 +21,8 @@ func _on_upgshop_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/upgshop.tscn")
 
 
+func _on_tekshop_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/tek_shop.tscn")
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()

@@ -19,6 +19,9 @@ var can_shoot = true
 var is_invulnerable = false
 var is_dashing = false
 var can_dash = true
+var drone_angle = 0.0
+
+var is_overdrive = false
 
 var bullet_scene = preload("res://scenes/bullet.tscn")
 var drone_scene = preload("res://scenes/drone.tscn")
@@ -45,8 +48,24 @@ func spawn_drones():
 		drone_orbit.add_child(d)
 
 
+func activate_overdrive():
+	if is_overdrive:
+		return
+	
+	is_overdrive = true
+	var old_fire_rate = fire_rate
+	fire_rate = fire_rate /3
+	modulate = Color(0.651, 0.63, 0.114, 1.0)
+	
+	await get_tree().create_timer(6).timeout
+	fire_rate = old_fire_rate
+	modulate = Color(1,1,1)
+	is_overdrive = false
+
+
 func _physics_process(_delta):
-	drone_orbit.rotation += 3.5 * _delta
+	drone_angle += 3.5 * _delta
+	drone_orbit.global_rotation = drone_angle
 	
 	var direction = Input.get_vector("left", "right", "up", "down")
 	

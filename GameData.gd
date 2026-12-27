@@ -7,6 +7,8 @@ var game_mode = "arcade"
 var max_stage = 1
 var stage_credits = 0
 
+var tek_shop_intro_seen = false
+
 #livelli di potenziamenti dello shop
 var upg_hp_level = 0
 var upg_damage_level = 0
@@ -35,6 +37,7 @@ func save_data():
 	config.set_value("tech", "drones", drone_count)
 	config.set_value("tech", "nukes", nuke_charges)
 	config.set_value("tech", "overdrive", overdrive_charges)
+	config.set_value("settings", "tek_shop_intro_seen", tek_shop_intro_seen)
 	config.save("user://gamedata-neonshooters.cfg")
 
 func load_data():
@@ -51,4 +54,5 @@ func load_data():
 		upg_coin_magnet_level = config.get_value("upgrades", "coin_magnet", 0)
 		drone_count = config.get_value("tech", "drones", 0)
 		nuke_charges = config.get_value("tech", "nukes", 0)
+		tek_shop_intro_seen = config.get_value("settings", "tek_shop_intro_seen", false)
 		overdrive_charges = config.get_value("tech", "overdrive", 0)

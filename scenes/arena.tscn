@@ -233,6 +233,25 @@ text = "COINS : + 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="tek label" type="Label" parent="ui" unique_id=558718569]
+custom_minimum_size = Vector2(250, 50)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -123.0
+offset_top = -81.0
+offset_right = 127.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_xdvfk")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_dpxgc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="dash label" type="Label" parent="ui" unique_id=1380590516]
 custom_minimum_size = Vector2(350, 50)
 anchors_preset = 3
