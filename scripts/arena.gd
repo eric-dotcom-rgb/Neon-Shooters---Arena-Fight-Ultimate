@@ -75,6 +75,8 @@ func update_ui():
 	session_coins_label.text = "COINS: +" + str(session_coins)
 	tek_label.text = "[1] Nuke: " + str(GameData.nuke_charges) + " | [2] Overdrive: " + str(GameData.overdrive_charges)
 	
+	session_coins_label.visible = (GameData.game_mode == "arcade")
+	
 	if GameData.game_mode == "fight":
 		if boss_active == true:
 			level_label.text = "STAGE "+ str(stage) + " - BOSS!"
@@ -114,11 +116,13 @@ func trigger_game_over():
 
 func _on_enemy_died(points, coins):
 	score += points
-	var multiplier = 1 + (GameData.upg_coin_magnet_level * .2)       #calcola col moltiplicatore delle monete la quantita delle monete
-	var tot_coins = roundi(coins * multiplier)
 	
-	session_coins += tot_coins
-	GameData.coins += tot_coins
+	if GameData.game_mode == "arcade":
+		var multiplier = 1 + (GameData.upg_coin_magnet_level * .2)       #calcola col moltiplicatore delle monete la quantita delle monete
+		var tot_coins = roundi(coins * multiplier)
+	
+		session_coins += tot_coins
+		GameData.coins += tot_coins
 	
 	if score > GameData.high_score:
 		GameData.high_score = score
@@ -348,18 +352,13 @@ func _on_boss_hp_changed(current_hp, boss_max_hp):
 	boss_bar.value = current_hp
 
 
-func _on_boss_died(points,coins):
+func _on_boss_died(points, _coins):
 	boss_active = false
 	boss_bar.visible = false
 	shake_strength = 25
 	
-	#assegnazione punti|monete
+	#assegnazione punti
 	score += points
-	var bonus_multiplier = 1 + (GameData.upg_coin_magnet_level * 0.2)
-	var tot_coins = roundi(coins * bonus_multiplier)
-	
-	session_coins += tot_coins
-	GameData.coins += tot_coins
 	
 	if score > GameData.high_score:
 		GameData.high_score = score
@@ -378,6 +377,7 @@ func _on_boss_died(points,coins):
 	kills_in_stage = 0
 	kills_needed += 5
 	update_ui()
+
 
 func use_nuke():
 	GameData.nuke_charges -= 1
