@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://810covocf43n"]
+
+[ext_resource type="Script" uid="uid://brpr1e5slvvfk" path="res://scripts/tech_shop.gd" id="1_3dq0v"]
+[ext_resource type="FontFile" uid="uid://5pquycgiikx0" path="res://assets/font/Zen_Dots/ZenDots-Regular.ttf" id="2_7sv05"]
+
+[sub_resource type="Environment" id="Environment_biyew"]
+glow_enabled = true
+glow_intensity = 1.0
+
+[node name="tek shop" type="Control" unique_id=462222075]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3dq0v")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1597608329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=540489521]
+environment = SubResource("Environment_biyew")
+
+[node name="text" type="Label" parent="." unique_id=600900671]
+custom_minimum_size = Vector2(1500, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.5
+offset_right = 92.5
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.56206673, 0.11425636, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14509805, 0.14509805, 0.8745098)
+theme_override_colors/font_outline_color = Color(10.5787325, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -10
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 13
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = ExtResource("2_7sv05")
+theme_override_font_sizes/font_size = 88
+text = " THE BEST TECH & GEAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="text2" type="Label" parent="." unique_id=1917546891]
+custom_minimum_size = Vector2(1500, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -726.0
+offset_top = 102.0
+offset_right = 774.0
+offset_bottom = 302.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.52791744, 0.0858816, 0.7162235, 1)
+theme_override_colors/font_shadow_color = Color(0.14509805, 0.14509805, 0.14509805, 0.8745098)
+theme_override_colors/font_outline_color = Color(4.772101, 0.29509872, 6.331308, 1)
+theme_override_constants/shadow_offset_x = -10
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 13
+theme_override_constants/shadow_outline_size = 8
+theme_override_fonts/font = ExtResource("2_7sv05")
+theme_override_font_sizes/font_size = 40
+text = "built for those who crave for The Record"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=504773860]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1921463805]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1651128007]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=460347192]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

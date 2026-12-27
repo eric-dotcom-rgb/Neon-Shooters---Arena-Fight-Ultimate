@@ -13,6 +13,7 @@ var enemy_scene = preload("res://scenes/enemy.tscn")
 @onready var pause_panel = $"ui/pause panel"
 @onready var boss_bar = $"ui/boss bar"
 @onready var session_coins_label = $"ui/session coins label"
+@onready var dash_label = $"ui/dash label"
 
 var enemy_basic = preload("res://scenes/enemy.tscn")
 var enemy_fast = preload("res://scenes/enemy fast.tscn")
@@ -61,6 +62,9 @@ func _ready():
 	
 	#collega il segnale del danno del giocatore
 	player.player_hit.connect(_on_player_hit)
+	
+	player.dash_cooldown_updated.connect(_on_dash_cooldown_updated)
+	_on_dash_cooldown_updated(true)
 	spawn_loop()
 
 
@@ -88,6 +92,16 @@ func _on_player_hit(damage):
 	
 	if hp == 0:
 		trigger_game_over()
+
+
+func _on_dash_cooldown_updated(is_ready):
+	if is_ready:
+		dash_label.text = "DASH: READY"
+		dash_label.modulate = Color(0.0, 0.997, 0.0, 1.0)
+	
+	else:
+		dash_label.text = "DASH: CHARGING..."
+		dash_label.modulate = Color(1,1,1)
 
 
 func trigger_game_over():
@@ -213,17 +227,47 @@ func spawn_enemy():
 	
 	#sceglie un lato casuale dello schermo da cui far entrare il nemico
 	var viewport_size = get_viewport_rect().size
-	var side = randi() % 4
+	var existing_enemies = get_tree().get_nodes_in_group("enemies")
+	var found_free_spot = false
 	var spawn_pos = Vector2.ZERO
 	
-	if side == 0:                                #sopra
-		spawn_pos = Vector2(randf_range(0, viewport_size.x), -40)
-	elif side == 1:                               #sotto
-		spawn_pos = Vector2(randf_range(0, viewport_size.x), viewport_size.y + 40)
-	elif side == 2:                            #sinistra
-		spawn_pos = Vector2(-40, randf_range(0, viewport_size.y))
-	else:                                       #destra
-		spawn_pos = Vector2(viewport_size.x + 40, randf_range(0, viewport_size.y))
+	#prova fino a 10 volte di trovare spazio da enemies di 200px
+	for attempt in range(10):
+		var side = randi() % 4
+		
+		if side == 0:                                #sopra
+			spawn_pos = Vector2(randf_range(0, viewport_size.x), -200)
+		elif side == 1:                               #sotto
+			spawn_pos = Vector2(randf_range(0, viewport_size.x), viewport_size.y + 200)
+		elif side == 2:                            #sinistra
+			spawn_pos = Vector2(-200, randf_range(0, viewport_size.y))
+		else:                                       #destra
+			spawn_pos = Vector2(viewport_size.x + 200, randf_range(0, viewport_size.y))
+		
+		#controlla se è troppo vicino ad un altro
+		var too_close = false
+		
+		for other in existing_enemies:
+			if is_instance_valid(other) and spawn_pos.distance_to(other.global_position) < 300:
+				too_close = true
+				break
+		
+		if too_close == false:
+			found_free_spot = true
+			break
+	
+	#se i bordi son pieni di enemies, lo spawna un po piu indietro di 400px
+	if not found_free_spot:
+		var side = randi() % 4
+		
+		if side == 0:                                #sopra
+			spawn_pos = Vector2(randf_range(0, viewport_size.x), -400)
+		elif side == 1:                               #sotto
+			spawn_pos = Vector2(randf_range(0, viewport_size.x), viewport_size.y + 400)
+		elif side == 2:                            #sinistra
+			spawn_pos = Vector2(-400, randf_range(0, viewport_size.y))
+		else:                                       #destra
+			spawn_pos = Vector2(viewport_size.x + 400, randf_range(0, viewport_size.y))
 	
 	enemy.global_position = spawn_pos
 	add_child(enemy)
@@ -313,6 +357,9 @@ func _on_boss_died(points,coins):
 	
 	#stage successivo
 	stage += 1
+	
+	#da la moneta stage al player per il tek shop
+	GameData.stage_credits += 1
 	
 	if stage > GameData.max_stage:
 		GameData.max_stage = stage

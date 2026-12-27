@@ -7,6 +7,7 @@ radius = 150.0
 
 [node name="enemy sniper" type="CharacterBody2D" unique_id=1110817139 groups=["enemies"]]
 script = ExtResource("1_y73ku")
+stop_distance = 600
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440674722]
 shape = SubResource("CircleShape2D_kd4fp")

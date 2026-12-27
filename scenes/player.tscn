@@ -8,7 +8,7 @@ height = 362.011
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_biyew"]
 radius = 53.0
-height = 384.0
+height = 392.0
 
 [node name="player" type="CharacterBody2D" unique_id=536980316]
 script = ExtResource("1_3vyb7")
@@ -18,7 +18,9 @@ position = Vector2(23.000002, -5.355105e-09)
 rotation = 1.5739893
 shape = SubResource("CapsuleShape2D_3vyb7")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1759434742]
+[node name="visuals" type="Node2D" parent="." unique_id=198431172]
+
+[node name="Polygon2D" type="Polygon2D" parent="visuals" unique_id=1759434742]
 position = Vector2(-185, 78)
 color = Color(0, 0.7119361, 0.100903235, 1)
 polygon = PackedVector2Array(44, -62, 58, -55, 87, -55, 113, -64, 146, -55, 79, -44, 91, -34, 151, -42, 228, -52, 399, -36, 345, -60, 412, -60, 352, -71, 327, -68, 246, -75, 252, -102, 217, -133, 140, -137, 76, -123, 37, -97, 21, -72, 22, -61)
@@ -29,8 +31,10 @@ position = Vector2(164, 27)
 [node name="hitbox" type="Area2D" parent="." unique_id=1425395777]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1404456572]
-position = Vector2(30, -3)
+position = Vector2(25, -5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_biyew")
+
+[node name="drone orbit" type="Node2D" parent="." unique_id=794494450]
 
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
